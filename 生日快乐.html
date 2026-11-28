@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangerine 生日快乐</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='13' r='8' fill='%23ffab6b'/%3E%3Cpath d='M12 5c1-2 3-2 4-1-1 1-2 2-4 1z' fill='%237a9b5a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+        body {
+            font-family: "Noto Serif SC", "宋体", serif;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255, 171, 107, 0.25), transparent 70%),
+                linear-gradient(180deg, #2b1d16 0%, #4a2c1a 55%, #6b3a20 100%);
+            overflow: hidden;
+            color: #fff3e6;
+        }
+
+        /* ===== 返回上一页按钮（适配暖橙背景） ===== */
+        .back-btn {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 217, 160, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 192, 122, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff3e6;
+            font-family: inherit;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(40, 20, 10, 0.35);
+            transition: all 0.25s ease;
+        }
+        .back-btn:hover {
+            background: rgba(255, 171, 107, 0.28);
+            transform: translateX(-4px);
+            box-shadow: 0 10px 24px rgba(40, 20, 10, 0.45);
+        }
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== 全屏漂浮文字层 ===== */
+        #sky {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: visible;
+            pointer-events: none;
+        }
+        #sky .float {
+            position: absolute;
+            top: 100%;
+            bottom: auto;
+            white-space: nowrap;
+            font-weight: 600;
+            letter-spacing: 2px;
+            animation: rise linear infinite;
+            will-change: transform;
+        }
+        #sky .float .inner {
+            display: inline-block;
+            animation: sway ease-in-out infinite alternate;
+        }
+        @keyframes rise {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-120vh); }
+        }
+        @keyframes sway {
+            from { transform: translateX(-24px); }
+            to   { transform: translateX(24px); }
+        }
+
+        /* ===== 背景光斑 ===== */
+        .glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .glow.g1 { width: 340px; height: 340px; background: #ffab6b; top: 10%; left: 12%; }
+        .glow.g2 { width: 300px; height: 300px; background: #ff8f5a; bottom: 8%; right: 10%; }
+
+        @media (max-width: 640px) {
+            .back-btn { top: 14px; left: 14px; padding: 8px 14px; font-size: 13px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #sky .float { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回上一页按钮 -->
+    <button class="back-btn" onclick="goBack()" aria-label="返回上一页">
+        <svg viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>返回上一页</span>
+    </button>
+
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div id="sky"></div>
+
+    <script>
+        const sky = document.getElementById('sky');
+        const phrases = ['Tangerine 生日快乐', 'Tangerine', '生日快乐'];
+        const colors = ['#ffd9a0', '#ffab6b', '#fff3e6', '#ffc07a'];
+        const COUNT = 50;
+        for (let i = 0; i < COUNT; i++) {
+            const outer = document.createElement('span');
+            const inner = document.createElement('span');
+            outer.className = 'float';
+            inner.className = 'inner';
+            inner.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+            const size = 14 + Math.random() * 22;
+            const dur = 10 + Math.random() * 10;
+            outer.style.left = Math.random() * 100 + '%';
+            outer.style.fontSize = size + 'px';
+            outer.style.color = colors[i % colors.length];
+            outer.style.opacity = 0.35 + Math.random() * 0.5;
+            outer.style.animationDuration = dur + 's';
+            outer.style.animationDelay = -Math.random() * dur + 's';
+            inner.style.animationDuration = (3 + Math.random() * 3) + 's';
+            outer.appendChild(inner);
+            sky.appendChild(outer);
+        }
+
+        function goBack() {
+            history.back();
+        }
+    </script>
+</body>
+</html>

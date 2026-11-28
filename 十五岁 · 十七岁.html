@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十五岁 · 十七岁</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-9C.5 8 2.5 4.5 6 4.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3.5 0 5.5 3.5 3.5 7.5C19 16.5 12 21 12 21z' fill='%23b08968'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Noto Serif SC", "宋体", serif;
+            background: linear-gradient(160deg, #faf5ec 0%, #f3e9d8 100%);
+            color: #5a4c3f;
+        }
+
+        /* ===== 返回按钮 ===== */
+        .back-btn {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: 1px solid rgba(176, 137, 104, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #6b5847;
+            font-family: inherit;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(74, 63, 53, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: #b08968;
+            color: #fff;
+            border-color: #b08968;
+            transform: translateX(-4px);
+            box-shadow: 0 10px 24px rgba(176, 137, 104, 0.35);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== 页头 ===== */
+        .header {
+            text-align: center;
+            padding: 90px 20px 40px;
+            animation: fadeDown 1s ease both;
+        }
+
+        .header .overline {
+            font-size: 14px;
+            letter-spacing: 10px;
+            color: #b08968;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5.5vw, 56px);
+            font-weight: 700;
+            color: #4a3f35;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header .divider {
+            width: 56px;
+            height: 1px;
+            background: #b08968;
+            margin: 0 auto 22px;
+        }
+
+        .header .sub {
+            font-size: 16px;
+            color: #8a7763;
+            letter-spacing: 3px;
+        }
+
+        /* ===== 杂志风不对称网格 ===== */
+        .editorial {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px 80px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px;
+            grid-auto-flow: dense;
+            align-items: start;
+        }
+
+        figure {
+            break-inside: avoid;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fffdf9;
+            box-shadow: 0 10px 26px rgba(74, 63, 53, 0.16);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            animation: fadeUp 0.8s ease both;
+            animation-delay: calc(var(--i, 0) * 60ms);
+        }
+
+        figure:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 38px rgba(74, 63, 53, 0.28);
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 跨列尺寸：横图宽、竖图窄 */
+        .f-7 { grid-column: span 7; }
+        .f-6 { grid-column: span 6; }
+        .f-5 { grid-column: span 5; }
+        .f-4 { grid-column: span 4; }
+        .f-3 { grid-column: span 3; }
+
+        /* 错落下移 */
+        .offset { margin-top: 38px; }
+
+        /* ===== 文案块 ===== */
+        .note {
+            break-inside: avoid;
+            border-radius: 18px;
+            padding: 30px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 253, 249, 0.7);
+            border: 1px dashed rgba(176, 137, 104, 0.35);
+            font-size: 17px;
+            line-height: 2;
+            letter-spacing: 2px;
+            color: #6b5847;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .note::before,
+        .note::after {
+            content: "·";
+            display: block;
+            font-size: 20px;
+            color: #b08968;
+            margin: 4px 0;
+        }
+
+        .n-7 { grid-column: span 7; }
+        .n-6 { grid-column: span 6; }
+        .n-5 { grid-column: span 5; }
+        .n-4 { grid-column: span 4; }
+        .n-12 { grid-column: span 12; }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 1000px) {
+            .editorial { grid-template-columns: repeat(6, 1fr); }
+            .f-7, .f-6 { grid-column: span 6; }
+            .f-5, .f-4, .f-3 { grid-column: span 3; }
+            .n-7, .n-6, .n-5 { grid-column: span 6; }
+            .n-4 { grid-column: span 3; }
+            .offset { margin-top: 24px; }
+        }
+
+        @media (max-width: 680px) {
+            .editorial { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px 14px 60px; }
+            .f-7, .f-6, .f-5, .f-4, .f-3,
+            .n-7, .n-6, .n-5, .n-4, .n-12 { grid-column: span 2; }
+            .offset { margin-top: 0; }
+            .header { padding: 76px 16px 28px; }
+            .header h1 { letter-spacing: 5px; }
+            .note { font-size: 14px; padding: 22px 16px; }
+            .back-btn { top: 14px; left: 14px; padding: 8px 14px; font-size: 13px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            figure, .note, .header { animation: none; }
+            figure { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回上一页按钮 -->
+    <button class="back-btn" onclick="goBack()" aria-label="返回上一页">
+        <svg viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>返回上一页</span>
+    </button>
+
+    <!-- 页头 -->
+    <header class="header">
+        <div class="overline">Chapter Three</div>
+        <h1>十五岁 · 十七岁</h1>
+        <div class="divider"></div>
+        <p class="sub">朝着成年，慢慢长成自己喜欢的样子</p>
+    </header>
+
+    <!-- 杂志风照片墙：横图占宽栏，竖图占窄栏；毕业照(15、16)放在最后 -->
+    <div class="editorial">
+        <!-- 1. 1500×1126 横图 -->
+        <figure class="f-6" style="--i: 0;">
+            <img src="./照片/4图片 (1).JPG" alt="照片1">
+        </figure>
+
+        <div class="note n-6" style="--i: 1;">十五岁到十七岁，<br>风里开始有了未来的形状。</div>
+
+        <!-- 2. 1276×2270 竖长 -->
+        <figure class="f-3" style="--i: 2;">
+            <img src="./照片/4图片 (2).JPG" alt="照片2">
+        </figure>
+        <!-- 3. 1176×2270 竖长 -->
+        <figure class="f-3" style="--i: 3;">
+            <img src="./照片/4图片 (3).JPG" alt="照片3">
+        </figure>
+        <!-- 4. 1280×1707 竖图 -->
+        <figure class="f-4" style="--i: 4;">
+            <img src="./照片/4图片 (4).JPG" alt="照片4">
+        </figure>
+        <!-- 8. 1280×1707 竖图 -->
+        <figure class="f-4" style="--i: 5;">
+            <img src="./照片/4图片 (8).JPG" alt="照片8">
+        </figure>
+        <!-- 9. 1080×1440 竖图 -->
+        <figure class="f-4" style="--i: 6;">
+            <img src="./照片/4图片 (9).JPG" alt="照片9">
+        </figure>
+        <!-- 14. 1080×1439 竖图 -->
+        <figure class="f-4" style="--i: 7;">
+            <img src="./照片/4图片 (14).JPG" alt="照片14">
+        </figure>
+
+        <!-- 5. 1707×1280 横图 -->
+        <figure class="f-6" style="--i: 8;">
+            <img src="./照片/4图片 (5).JPG" alt="照片5">
+        </figure>
+        <!-- 6. 1706×1279 横图 -->
+        <figure class="f-6" style="--i: 9;">
+            <img src="./照片/4图片 (6).JPG" alt="照片6">
+        </figure>
+
+        <div class="note n-12" style="--i: 10;">课本、梦想和深夜的台灯，陪我一点点靠近成年。</div>
+
+        <!-- 7. 1702×1276 横图 -->
+        <figure class="f-6" style="--i: 11;">
+            <img src="./照片/4图片 (7).JPG" alt="照片7">
+        </figure>
+        <!-- 10. 1440×1080 横图 -->
+        <figure class="f-6" style="--i: 12;">
+            <img src="./照片/4图片 (10).JPG" alt="照片10">
+        </figure>
+        <!-- 11. 2133×1600 横图 -->
+        <figure class="f-6" style="--i: 13;">
+            <img src="./照片/4图片 (11).JPG" alt="照片11">
+        </figure>
+        <!-- 12. 2133×1600 横图 -->
+        <figure class="f-6" style="--i: 14;">
+            <img src="./照片/4图片 (12).JPG" alt="照片12">
+        </figure>
+        <!-- 13. 2845×1599 宽幅横图 -->
+        <figure class="f-7" style="--i: 15;">
+            <img src="./照片/4图片 (13).JPG" alt="照片13">
+        </figure>
+
+        <div class="note n-5" style="--i: 16;">那些咬牙坚持的时刻，<br>后来都成了照亮路的光。</div>
+
+        <!-- 15. 1600×2844 竖长 · 毕业照（倒数第二） -->
+        <figure class="f-3" style="--i: 17;">
+            <img src="./照片/4图片 (15).JPG" alt="毕业照15">
+        </figure>
+        <!-- 16. 1230×885 横图 · 毕业照（最后一张） -->
+        <figure class="f-6 offset" style="--i: 18;">
+            <img src="./照片/4图片 (16).JPG" alt="毕业照16">
+        </figure>
+
+        <div class="note n-12" style="--i: 19;">走到这里，终于可以轻轻说一声：你好，十八岁。</div>
+    </div>
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+    </script>
+</body>
+</html>

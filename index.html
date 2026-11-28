@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        body {
+            min-height: 100vh;
+            font-family: "宋体", "Noto Serif SC", serif;
+        }
+        /* ===== 背景图 ===== */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: url("./照片/图片1.png") center / cover no-repeat;
+            opacity: 0.85;
+            z-index: 0;
+        }
+        /* 柔和暗角，增加层次 */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at center,
+                rgba(255, 255, 255, 0) 55%,
+                rgba(70, 90, 140, 0.25) 100%);
+            pointer-events: none;
+        }
+        /* ===== 顶部标题（可点击跳转） ===== */
+        .title {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            text-align: center;
+            padding-top: 60px;
+            font-size: clamp(48px, 8vw, 120px);
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            text-shadow:
+                0 2px 18px rgba(255, 255, 255, 0.45),
+                0 6px 30px rgba(80, 100, 150, 0.35);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            animation: titleIn 1s ease both;
+        }
+        .title:hover {
+            opacity: 0.85;
+            transform: translateY(-4px);
+        }
+        .title-wrap {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        @keyframes titleIn {
+            from { opacity: 0; transform: translateY(-24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        /* ===== 气泡容器 ===== */
+        .bubble-box {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            z-index: 1;
+        }
+        .bubble {
+            position: absolute;
+            display: inline-block;
+            width: clamp(170px, 21vw, 300px);
+            text-decoration: none;
+            transition: transform 0.45s ease, filter 0.45s ease;
+            animation: bubbleIn 0.8s ease both;
+            animation-delay: calc(var(--i, 0) * 150ms);
+        }
+        .bubble:hover {
+            transform: translateY(-26px) scale(1.05);
+            filter: drop-shadow(0 18px 30px rgba(120, 150, 210, 0.45));
+        }
+        /* 内层负责上下漂浮，避免和 hover 位移冲突 */
+        .bubble-inner {
+            position: relative;
+            display: block;
+            animation: float 4s ease-in-out infinite;
+            animation-delay: calc(var(--i, 0) * 0.6s);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-14px); }
+        }
+        @keyframes bubbleIn {
+            from { opacity: 0; transform: scale(0.7); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .bubble img {
+            width: 100%;
+            display: block;
+            opacity: 1;
+        }
+        .bubble .num {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: "宋体", serif;
+            font-size: clamp(72px, 9vw, 140px);
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 16px rgba(90, 110, 160, 0.4);
+            pointer-events: none;
+        }
+        /* ===== 圆弧位置（整体上移） ===== */
+        .bubble1 { top: 36%; left: 10%; --i: 0; }
+        .bubble2 { top: 14%; left: 34%; --i: 1; }
+        .bubble3 { top: 42%; left: 56%; --i: 2; }
+        .bubble4 { top: 24%; left: 78%; --i: 3; }
+        /* ===== 手机端适配：两行排布 ===== */
+        @media (max-width: 640px) {
+            .title {
+                padding-top: 40px;
+                letter-spacing: 6px;
+            }
+            .bubble {
+                width: 150px;
+            }
+            .bubble1 { top: 30%; left: 8%; }
+            .bubble2 { top: 10%; left: 55%; }
+            .bubble3 { top: 50%; left: 12%; }
+            .bubble4 { top: 32%; left: 58%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bubble-inner, .bubble, .title { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="vignette"></div>
+
+    <!-- 顶部标题：点击跳转到漂浮文字生日页 -->
+    <div class="title-wrap">
+        <a class="title" href="http://127.0.0.1:5500/%E7%94%9F%E6%97%A5%E5%BF%AB%E4%B9%90.html">拾&nbsp;捌&nbsp;序&nbsp;章</a>
+    </div>
+
+    <div class="bubble-box">
+        <a class="bubble bubble1" href="http://127.0.0.1:5500/%E5%85%AD%E5%B2%81%20%C2%B7%20%E5%8D%81%E4%BA%8C%E5%B2%81.html">
+            <span class="bubble-inner">
+                <img src="./照片/图片2.webp" alt="气泡">
+                <span class="num">9</span>
+            </span>
+        </a>
+        <a class="bubble bubble2" href="http://127.0.0.1:5500/%E5%8D%81%E4%BA%8C%E5%B2%81%20%C2%B7%20%E5%8D%81%E4%BA%94%E5%B2%81.html">
+            <span class="bubble-inner">
+                <img src="./照片/图片2.webp" alt="气泡">
+                <span class="num">12</span>
+            </span>
+        </a>
+        <a class="bubble bubble3" href="http://127.0.0.1:5500/%E5%8D%81%E4%BA%94%E5%B2%81%20%C2%B7%20%E5%8D%81%E4%B8%83%E5%B2%81.html">
+            <span class="bubble-inner">
+                <img src="./照片/图片2.webp" alt="气泡">
+                <span class="num">15</span>
+            </span>
+        </a>
+        <a class="bubble bubble4" href="http://127.0.0.1:5500/%E5%8D%81%E5%85%AB%E5%B2%81.html">
+            <span class="bubble-inner">
+                <img src="./照片/图片2.webp" alt="气泡">
+                <span class="num">18</span>
+            </span>
+        </a>
+    </div>
+</body>
+</html>

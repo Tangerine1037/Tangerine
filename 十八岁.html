@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十八岁</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-9C.5 8 2.5 4.5 6 4.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3.5 0 5.5 3.5 3.5 7.5C19 16.5 12 21 12 21z' fill='%23b08968'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: "Noto Serif SC", "宋体", serif;
+            color: #ece7f2;
+            background:
+                radial-gradient(ellipse 60% 40% at 70% 18%, rgba(190, 170, 220, 0.35), transparent 70%),
+                linear-gradient(180deg, #232c52 0%, #3a4476 38%, #5b5688 62%, #2c3350 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* ===== 返回上一页按钮 ===== */
+        .back-btn {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(20, 24, 44, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #ece7f2;
+            font-family: inherit;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(-4px);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== 错落照片舞台 ===== */
+        .stage {
+            position: relative;
+            max-width: 1400px;
+            min-height: 1150px;
+            margin: 0 auto;
+            padding: 30px 24px 60px;
+        }
+
+        figure {
+            position: absolute;
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 14px 34px rgba(10, 14, 34, 0.45);
+            transform: rotate(var(--rot, 0deg));
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            animation: photoIn 0.8s ease both;
+            animation-delay: calc(var(--i, 0) * 60ms);
+        }
+
+        figure:hover {
+            transform: rotate(0deg) translateY(-10px);
+            box-shadow: 0 22px 44px rgba(10, 14, 34, 0.55);
+            z-index: 40;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+        }
+
+        /* ===== 各照片位置（横向错落排布） ===== */
+        .f1  { left: 3%;  top: 14%; width: 300px; --rot: -1deg; --i: 0; }
+        .f2  { left: 30%; top: 20%; width: 360px; --rot: 1deg;  --i: 1; }
+        .f3  { left: 63%; top: 26%; width: 230px; --rot: -1deg; --i: 2; }
+        .f4  { left: 77%; top: 18%; width: 290px; --rot: 1deg;  --i: 3; }
+
+        .f5  { left: 15%; top: 46%; width: 280px; --rot: 1deg;  --i: 4; }
+        .f6  { left: 47%; top: 48%; width: 260px; --rot: -1deg; --i: 5; }
+        .f7  { left: 66%; top: 46%; width: 300px; --rot: 1deg;  --i: 6; }
+
+        .f8  { left: 6%;  top: 66%; width: 250px; --rot: -1deg; --i: 7; }
+        .f9  { left: 30%; top: 70%; width: 270px; --rot: 1deg;  --i: 8; }
+        .f10 { left: 55%; top: 68%; width: 250px; --rot: -1deg; --i: 9; }
+        .f11 { left: 76%; top: 64%; width: 240px; --rot: 1deg;  --i: 10; }
+
+        .f12 { left: 18%; top: 84%; width: 230px; --rot: 1deg;  --i: 11; }
+        .f13 { left: 40%; top: 86%; width: 250px; --rot: -1deg; --i: 12; }
+        .f14 { left: 62%; top: 84%; width: 230px; --rot: 1deg;  --i: 13; }
+        .f15 { left: 80%; top: 82%; width: 210px; --rot: -1deg; --i: 14; }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: rgba(236, 231, 242, 0.55);
+        }
+
+        @keyframes photoIn {
+            from { opacity: 0; transform: translateY(18px) rotate(var(--rot, 0deg)); }
+            to   { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)); }
+        }
+
+        /* ===== 手机端：纵向堆叠 ===== */
+        @media (max-width: 900px) {
+            .stage {
+                min-height: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 20px 16px 60px;
+            }
+            figure {
+                position: static;
+                width: 86% !important;
+                max-width: 420px;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回上一页按钮 -->
+    <button class="back-btn" onclick="goBack()" aria-label="返回上一页">
+        <svg viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>返回上一页</span>
+    </button>
+
+    <div class="stage">
+        <figure class="f1">
+            <img src="./照片/5图片 (1).JPG" alt="照片1">
+        </figure>
+        <figure class="f2">
+            <img src="./照片/5图片 (2).JPG" alt="照片2">
+        </figure>
+        <figure class="f3">
+            <img src="./照片/5图片 (3).JPG" alt="照片3">
+        </figure>
+        <figure class="f4">
+            <img src="./照片/5图片 (4).JPG" alt="照片4">
+        </figure>
+        <figure class="f5">
+            <img src="./照片/5图片 (5).JPG" alt="照片5">
+        </figure>
+        <figure class="f6">
+            <img src="./照片/5图片 (6).JPG" alt="照片6">
+        </figure>
+        <figure class="f7">
+            <img src="./照片/5图片 (7).JPG" alt="照片7">
+        </figure>
+        <figure class="f8">
+            <img src="./照片/5图片 (8).JPG" alt="照片8">
+        </figure>
+        <figure class="f9">
+            <img src="./照片/5图片 (9).JPG" alt="照片9">
+        </figure>
+        <figure class="f10">
+            <img src="./照片/5图片 (10).JPG" alt="照片10">
+        </figure>
+        <figure class="f11">
+            <img src="./照片/5图片 (11).JPG" alt="照片11">
+        </figure>
+        <figure class="f12">
+            <img src="./照片/5图片 (12).JPG" alt="照片12">
+        </figure>
+        <figure class="f13">
+            <img src="./照片/5图片 (13).JPG" alt="照片13">
+        </figure>
+        <figure class="f14">
+            <img src="./照片/5图片 (14).JPG" alt="照片14">
+        </figure>
+        <figure class="f15">
+            <img src="./照片/5图片 (15).JPG" alt="照片15">
+        </figure>
+    </div>
+
+    <footer class="footer">© 记忆拾光 · 版权所有</footer>
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+    </script>
+</body>
+</html>
